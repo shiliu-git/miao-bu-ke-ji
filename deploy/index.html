@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f6d496">
+<title>喵不可及 · 窗台上的奇妙冒险</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/theme.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="paint" aria-label="窗台冒险。按住屏幕或空格键蓄力，松开跳跃。"></canvas>
+  <div id="gameUI" class="layer">
+    <header>
+      <div class="chapter">
+        <img id="brand" alt="喵不可及" draggable="false">
+        <button class="pill" id="place" aria-label="关卡地图"></button>
+      </div>
+      <div class="right">
+        <button class="pill" id="purse" aria-label="小鱼干和家具"></button>
+        <button class="round" id="sound" aria-label="声音"></button>
+        <button class="round" id="pause" aria-label="暂停"></button>
+      </div>
+    </header>
+    <div id="wind" hidden></div><div id="mission"><button id="task" class="pill" aria-label="关卡目标"></button><button id="tip" class="pill">提示</button></div><div id="status" hidden></div><button id="undo" class="round" aria-label="撤销上一步" hidden></button><div id="tools" hidden></div>
+    <div id="cue" role="status"></div>
+    <div id="controls">
+      <button class="shortcut" id="house" aria-label="回小屋"><span></span>小屋</button>
+      <div id="team">
+        <div id="faces"></div>
+        <button id="trait" aria-label="伙伴技能介绍"></button>
+      </div>
+      <button class="shortcut" id="book" aria-label="查看伙伴图鉴"><span></span>伙伴</button>
+    </div>
+  </div>
+  <div id="roomUI" class="layer" hidden>
+    <header>
+      <button class="pill" id="back">继续冒险</button>
+      <button class="pill" id="roomMoney"></button>
+    </header>
+    <button class="homeTag" id="theme"><strong id="houseName">向阳小屋</strong><span id="residents"></span></button>
+    <div id="homeActions">
+      <button class="pill" id="homeFriends">伙伴图鉴</button>
+      <button class="pill" id="photo" aria-label="合影留念">合影</button>
+      <button class="pill" id="decor">布置小屋</button>
+    </div>
+  </div>
+  <div id="curtain" class="layer" hidden>
+    <div class="closing"><small id="lastBadge"></small><strong id="lastTitle"></strong><p id="lastWords"></p></div>
+    <div class="finishbuttons"><button class="pill" id="portraitSave">留张合影</button><button class="pill" id="toRoom">看看小屋</button></div>
+  </div>
+  <div id="shade" hidden>
+    <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div id="sheetBar"><h1 id="sheetTitle"></h1><button class="round" id="close" aria-label="返回"></button></div>
+      <div id="sheetContent"></div>
+    </section>
+  </div>
+  <div id="note" hidden role="status"></div>
+  <div id="loading"><strong>喵不可及</strong><span id="progress">推开小窗…</span></div>
+</div>
+<script src="src/atlas.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/levels.js"></script><script src="src/voyage.js"></script><script src="src/trials.js"></script><script src="src/sound.js"></script>
+<script src="src/art.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
